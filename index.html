@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubuntu Beauty Salon | South African Beauty & Wellness</title>
+    <meta name="description" content="Ubuntu Beauty Salon offers authentic South African beauty treatments, holistic wellness, and premium skincare services in Johannesburg.">
+    <meta name="keywords" content="beauty salon, South African, skincare, wellness, Johannesburg, traditional treatments, modern beauty">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="external-styles.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sa-primary': '#e83e8c',
+                        'sa-secondary': '#ffd700',
+                        'sa-tertiary': '#008000',
+                        'sa-accent': '#ff6b35',
+                        'sa-dark': '#333333',
+                        'sa-light': '#666666'
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'poppins': ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+        input, select, textarea {
+            border: 1px solid #000000;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            transition: border-color 0.3s ease;
+            color: #333333;
+        }
+
+        *{
+            color: black !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-sa-light font-poppins text-sa-dark">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#home" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 rounded-full sa-gradient flex items-center justify-center">
+                            
+                        </div>
+                        <span class="text-2xl font-playfair font-bold sa-text-gradient">Ubuntu Beauty</span>
+                    </a>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <ul id="nav-list" class="flex space-x-8"></ul>
+                    <!-- <button id="book-btn" class="sa-button px-6 py-2 rounded-full font-semibold">Book Now</button> -->
+                </nav>
+                
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden text-sa-primary text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile navigation menu -->
+            <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg mt-4 rounded-lg py-4">
+                <ul id="mobile-nav-list" class="space-y-4"></ul>
+                <div class="mt-6 px-4">
+                    <button class="sa-button w-full py-3 rounded-full font-semibold">Book Appointment</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="sa-section relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero content -->
+                <div class="animate-fadeInUp">
+                    <h1 class="text-4xl md:text-5xl font-playfair font-bold mb-6">
+                        Authentic <span class="sa-text-gradient">South African</span> Beauty & Wellness
+                    </h1>
+                    <p class="text-sa-light text-lg mb-8 max-w-xl">
+                        Experience holistic beauty treatments rooted in South African traditions, combined with modern skincare expertise. Our salon embodies the spirit of Ubuntu - "I am because we are".
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="sa-button px-8 py-3 rounded-full font-semibold text-lg">Explore Services</button>
+                        <button class="bg-white text-sa-primary border border-sa-primary px-8 py-3 rounded-full font-semibold text-lg hover:bg-sa-primary hover:text-white transition-all">
+                            <i class="fas fa-map-marker-alt mr-2"></i>Visit Us
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Hero image -->
+                <div class="relative">
+                    <div class="rounded-2xl sa-shadow overflow-hidden">
+                        <img src="images/Herobanner.jpg" alt="Ubuntu Beauty Salon interior with warm, inviting decor" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-sa-secondary rounded-full opacity-20"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="sa-section bg-sa-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-playfair font-bold mb-4 sa-decoration">Our Signature Services</h2>
+                <p class="text-sa-light max-w-2xl mx-auto">
+                    We offer a unique blend of traditional South African beauty rituals and contemporary techniques for complete wellness.
+                </p>
+            </div>
+            
+            <!-- Services grid -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="sa-section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-playfair font-bold mb-4">Our Beauty Experts</h2>
+                <p class="text-sa-light max-w-2xl mx-auto">
+                    Meet our team of certified beauty therapists trained in both modern techniques and traditional South African practices.
+                </p>
+            </div>
+            
+            <!-- Team members -->
+            <div id="team-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="sa-section bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-playfair font-bold mb-4">Client Stories</h2>
+                <p class="text-sa-light max-w-2xl mx-auto">
+                    Hear from our satisfied clients who have experienced the Ubuntu Beauty difference.
+                </p>
+            </div>
+            
+            <!-- Testimonials -->
+            <div id="testimonials-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8"></div>
+            
+            <!-- Stats -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="bg-sa-light p-6 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-sa-primary">5,000+</h3>
+                    <p class="text-sa-light">Happy Clients</p>
+                </div>
+                <div class="bg-sa-light p-6 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-sa-primary">15+</h3>
+                    <p class="text-sa-light">Years Experience</p>
+                </div>
+                <div class="bg-sa-light p-6 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-sa-primary">50+</h3>
+                    <p class="text-sa-light">Treatments Offered</p>
+                </div>
+                <div class="bg-sa-light p-6 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-sa-primary">100%</h3>
+                    <p class="text-sa-light">Natural Products</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="sa-section sa-gradient text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Booking form -->
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-playfair font-bold mb-6">Book Your Session</h2>
+                    <p class="mb-8 opacity-90">
+                        Ready to experience authentic South African beauty care? Book your appointment online or visit our salon in Johannesburg.
+                    </p>
+                    
+                    <form id="booking-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block mb-2 font-semibold">Full Name</label>
+                                <input type="text" class="w-full sa-form-input bg-white/90" placeholder="Your name" required>
+                            </div>
+                            <div>
+                                <label class="block mb-2 font-semibold">Email Address</label>
+                                <input type="email" class="w-full sa-form-input bg-white/90" placeholder="your.email@example.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block mb-2 font-semibold">Phone Number</label>
+                                <input type="tel" class="w-full sa-form-input bg-white/90" placeholder="+27 XXX XXX XXX" required>
+                            </div>
+                            <div>
+                                <label class="block mb-2 font-semibold">Preferred Date</label>
+                                <input type="date" class="w-full sa-form-input bg-white/90" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block mb-2 font-semibold">Select Service</label>
+                            <select class="w-full sa-form-input bg-white/90" id="service-select" required></select>
+                        </div>
+                        
+                        <div>
+                            <label class="block mb-2 font-semibold">Additional Notes</label>
+                            <textarea class="w-full sa-form-input bg-white/90" rows="4" placeholder="Any special requests or concerns..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="sa-button-secondary w-full py-3 rounded-full font-semibold text-lg">
+                            Submit Booking Request
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact info -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                    <h3 class="text-2xl font-playfair font-bold mb-6">Visit Our Salon</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-sa-secondary mr-4 text-2xl"></i>
+                            <div>
+                                <h4 class="font-semibold mb-1">Location</h4>
+                                <p>123 Beauty Street, Sandton<br>Johannesburg, South Africa</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-clock text-sa-secondary mr-4 text-2xl"></i>
+                            <div>
+                                <h4 class="font-semibold mb-1">Hours</h4>
+                                <p>Monday - Friday: 9am - 7pm<br>Saturday: 9am - 4pm<br>Sunday: 10am - 2pm</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-phone text-sa-secondary mr-4 text-2xl"></i>
+                            <div>
+                                <h4 class="font-semibold mb-1">Contact</h4>
+                                <p>Phone: +27 11 123 4567<br>Email: info@ubuntu-beauty.co.za</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-semibold mb-4">Follow Us</h4>
+                        <div id="social-links" class="flex space-x-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-sa-dark text-white">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Footer logo & description -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 rounded-full sa-gradient flex items-center justify-center">
+                            
+                        </div>
+                        <span class="text-2xl font-playfair font-bold">Ubuntu Beauty</span>
+                    </div>
+                    <p class="text-white/80 mb-6">
+                        A sanctuary of beauty and wellness where South African traditions meet modern expertise.
+                    </p>
+                    <div id="footer-social" class="flex space-x-4"></div>
+                </div>
+                
+                <!-- Quick links -->
+                <div>
+                    <h3 class="text-xl font-playfair font-bold mb-6">Quick Links</h3>
+                    <ul id="footer-quick-links" class="space-y-3"></ul>
+                </div>
+                
+                <!-- Services footer -->
+                <div>
+                    <h3 class="text-xl font-playfair font-bold mb-6">Our Services</h3>
+                    <ul id="footer-services" class="space-y-3"></ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="text-xl font-playfair font-bold mb-6">Stay Updated</h3>
+                    <p class="text-white/80 mb-4">
+                        Subscribe to receive tips on South African beauty rituals and exclusive offers.
+                    </p>
+                    <form id="newsletter-form" class="space-y-4">
+                        <input type="email" placeholder="Your email address" class="w-full sa-form-input bg-white/10 text-white" required>
+                        <button type="submit" class="sa-button w-full py-3 rounded-full font-semibold">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="mt-12 pt-8 border-t border-white/20 text-center text-white/60">
+                <p>&copy; 2023 Ubuntu Beauty Salon. All rights reserved. | Johannesburg, South Africa</p>
+                <p class="mt-2">Embracing the spirit of Ubuntu in every treatment.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data Layer & Rendering -->
+    <script>
+        // Data arrays for all repeated sections
+        const navigationItems = [
+            { "label": "Home", "href": "#home", "icon": "fas fa-home" },
+            { "label": "Services", "href": "#services", "icon": "fas fa-spa" },
+            { "label": "Team", "href": "#team", "icon": "fas fa-users" },
+            { "label": "Testimonials", "href": "#testimonials", "icon": "fas fa-comment" },
+            { "label": "Book Now", "href": "#booking", "icon": "fas fa-calendar" }
+        ];
+
+        const services = [
+            { 
+                "title": "Traditional Face Rituals", 
+                "description": "Ancient South African facial treatments using natural ingredients like marula oil and rooibos.",
+                "icon": "fas fa-leaf",
+                "image": "images/Facemask.jpg",
+                "duration": "60-90 mins",
+                "price": "R450"
+            },
+            { 
+                "title": "Ubuntu Body Wellness", 
+                "description": "Holistic body treatments combining massage, exfoliation, and traditional healing techniques.",
+                "icon": "fas fa-hand-holding-heart",
+                "image": "images/Massages.webp",
+                "duration": "120 mins",
+                "price": "R650"
+            },
+            { 
+                "title": "African Hair Care", 
+                "description": "Specialized hair treatments using indigenous oils and natural conditioning methods.",
+                "icon": "fas fa-cut",
+                "image": "images/African health care.webp",
+                "duration": "90 mins",
+                "price": "R350"
+            },
+            { 
+                "title": "Nail Art & Care", 
+                "description": "Creative nail services inspired by South African patterns and colors.",
+                "icon": "fas fa-paint-brush",
+                "image": "images/Nail care.webp",
+                "duration": "60 mins",
+                "price": "R280"
+            },
+            { 
+                "title": "Makeup & Styling", 
+                "description": "Professional makeup services for events with authentic South African aesthetic.",
+                "icon": "fas fa-eye",
+                "image": "images/makeup.webp",
+                "duration": "90-120 mins",
+                "price": "R500"
+            },
+            { 
+                "title": "Skincare Consultations", 
+                "description": "Personalized skincare plans using locally sourced, natural products.",
+                "icon": "fas fa-user-md",
+                "image": "images/Skin care consultation.jpg",
+                "duration": "45 mins",
+                "price": "R300"
+            }
+        ];
+
+        const teamMembers = [
+            { 
+                "name": "Nandi Mbatha", 
+                "role": "Lead Beauty Therapist",
+                "bio": "15 years experience in traditional South African beauty rituals.",
+                "image": "images/Employee1.webp",
+                "specialties": ["Face Rituals", "Body Wellness"]
+            },
+            { 
+                "name": "Thandiwe Nkosi", 
+                "role": "Skincare Specialist",
+                "bio": "Expert in natural skincare using indigenous ingredients.",
+                "image": "images/Employee2.webp",
+                "specialties": ["Skincare", "Consultations"]
+            },
+            { 
+                "name": "Zahara Biko", 
+                "role": "Hair & Nail Artist",
+                "bio": "Creative stylist inspired by African patterns and traditions.",
+                "image": "images/Employee3.webp",
+                "specialties": ["Hair Care", "Nail Art"]
+            },
+            { 
+                "name": "Lerato Phillips", 
+                "role": "Wellness Coordinator",
+                "bio": "Holistic wellness expert blending modern and traditional techniques.",
+                "image": "images/Employee4.webp",
+                "specialties": ["Body Treatments", "Wellness"]
+            }
+        ];
+
+        const testimonials = [
+            { 
+                "name": "Sarah Johnson", 
+                "quote": "The Ubuntu facial ritual transformed my skin! Using natural South African ingredients made it feel authentic and effective.",
+                "image": "https://picsum.photos/200/200?random=12",
+                "rating": 5
+            },
+            { 
+                "name": "Amahle Dlamini", 
+                "quote": "As a South African living abroad, this salon brought me closer to home. The traditional treatments are pure nostalgia.",
+                "image": "https://picsum.photos/200/200?random=13",
+                "rating": 5
+            },
+            { 
+                "name": "Michelle Roberts", 
+                "quote": "The team's expertise in both modern and traditional techniques is unparalleled. My go-to salon in Johannesburg.",
+                "image": "https://picsum.photos/200/200?random=14",
+                "rating": 5
+            }
+        ];
+
+        const bookingServices = [
+            { "value": "traditional-face", "label": "Traditional Face Rituals (R450)" },
+            { "value": "body-wellness", "label": "Ubuntu Body Wellness (R650)" },
+            { "value": "hair-care", "label": "African Hair Care (R350)" },
+            { "value": "nail-care", "label": "Nail Art & Care (R280)" },
+            { "value": "makeup-styling", "label": "Makeup & Styling (R500)" },
+            { "value": "skincare-consult", "label": "Skincare Consultation (R300)" }
+        ];
+
+        const socialLinks = [
+            { "platform": "Facebook", "icon": "fab fa-facebook-f", "href": "https://facebook.com/ubuntu-beauty" },
+            { "platform": "Instagram", "icon": "fab fa-instagram", "href": "https://instagram.com/ubuntu-beauty" },
+            { "platform": "Twitter", "icon": "fab fa-twitter", "href": "https://twitter.com/ubuntu-beauty" },
+            { "platform": "YouTube", "icon": "fab fa-youtube", "href": "https://youtube.com/ubuntu-beauty" }
+        ];
+
+        const footerQuickLinks = [
+            { "label": "About Us", "href": "#home" },
+            { "label": "Services", "href": "#services" },
+            { "label": "Team", "href": "#team" },
+            { "label": "Testimonials", "href": "#testimonials" },
+            { "label": "Contact", "href": "#booking" },
+            { "label": "Privacy Policy", "href": "#privacy" },
+            { "label": "Terms of Service", "href": "#terms" }
+        ];
+
+        const footerServicesList = [
+            { "label": "Traditional Face Rituals", "href": "#services" },
+            { "label": "Ubuntu Body Wellness", "href": "#services" },
+            { "label": "African Hair Care", "href": "#services" },
+            { "label": "Nail Art & Care", "href": "#services" },
+            { "label": "Makeup & Styling", "href": "#services" },
+            { "label": "Skincare Consultations", "href": "#services" }
+        ];
+
+        // Render Functions
+        function renderNavItems(items) {
+            return items.map(item => 
+                "<li><a href=\"" + item.href + "\" class=\"text-sa-dark hover:text-sa-primary transition-colors flex items-center\"><i class=\"" + item.icon + " mr-2\"></i>" + item.label + "</a></li>"
+            ).join("");
+        }
+
+        function renderMobileNavItems(items) {
+            return items.map(item => 
+                "<li><a href=\"" + item.href + "\" class=\"block py-3 px-4 text-sa-dark hover:text-sa-primary hover:bg-sa-light/50 rounded-lg transition-all flex items-center\"><i class=\"" + item.icon + " mr-3\"></i>" + item.label + "</a></li>"
+            ).join("");
+        }
+
+        function renderServices(items) {
+            return items.map(item => 
+                "<div class=\"sa-card-hover bg-white rounded-2xl sa-shadow overflow-hidden\">" +
+                    "<img src=\"" + item.image + "\" alt=\"" + item.title + "\" class=\"w-full h-48 object-cover\">" +
+                    "<div class=\"p-6\">" +
+                        "<div class=\"flex items-start mb-4\">" +
+                            "<i class=\"" + item.icon + " text-sa-primary text-2xl mr-3\"></i>" +
+                            "<h3 class=\"text-xl font-playfair font-bold\">" + item.title + "</h3>" +
+                        "</div>" +
+                        "<p class=\"text-sa-light mb-4\">" + item.description + "</p>" +
+                        "<div class=\"flex justify-between items-center\">" +
+                            "<div>" +
+                                "<span class=\"text-sm text-sa-accent font-semibold\">" + item.duration + "</span>" +
+                            "</div>" +
+                            "<div>" +
+                                "<span class=\"text-lg font-bold text-sa-primary\">" + item.price + "</span>" +
+                            "</div>" +
+                        "</div>" +
+                    "</div>" +
+                "</div>"
+            ).join("");
+        }
+
+        function renderTeamMembers(items) {
+            return items.map(item => 
+                "<div class=\"text-center\">" +
+                    "<div class=\"mb-4 rounded-full overflow-hidden w-48 h-48 mx-auto sa-shadow\">" +
+                        "<img src=\"" + item.image + "\" alt=\"" + item.name + "\" class=\"w-full h-full object-cover\">" +
+                    "</div>" +
+                    "<h3 class=\"text-xl font-playfair font-bold mb-2\">" + item.name + "</h3>" +
+                    "<p class=\"text-sa-accent font-semibold mb-2\">" + item.role + "</p>" +
+                    "<p class=\"text-sa-light mb-4\">" + item.bio + "</p>" +
+                    "<div class=\"flex flex-wrap justify-center gap-2\">" +
+                        item.specialties.map(specialty => 
+                            "<span class=\"px-3 py-1 bg-sa-light text-sa-dark rounded-full text-sm\">" + specialty + "</span>"
+                        ).join("") +
+                    "</div>" +
+                "</div>"
+            ).join("");
+        }
+
+        function renderTestimonials(items) {
+            return items.map(item => 
+                "<div class=\"bg-sa-light rounded-2xl p-6 sa-card-hover\">" +
+                    "<div class=\"flex items-center mb-4\">" +
+                        "<div class=\"w-12 h-12 rounded-full overflow-hidden mr-4\">" +
+                            "<img src=\"" + item.image + "\" alt=\"" + item.name + "\" class=\"w-full h-full object-cover\">" +
+                        "</div>" +
+                        "<div>" +
+                            "<h3 class=\"font-bold\">" + item.name + "</h3>" +
+                            "<div class=\"text-sa-secondary\">" +
+                                Array(item.rating).fill().map(() => "<i class=\"fas fa-star\"></i>").join("") +
+                            "</div>" +
+                        "</div>" +
+                    "</div>" +
+                    "<p class=\"text-sa-light\">" + item.quote + "</p>" +
+                "</div>"
+            ).join("");
+        }
+
+        function renderServiceOptions(items) {
+            return items.map(item => 
+                "<option value=\"" + item.value + "\">" + item.label + "</option>"
+            ).join("");
+        }
+
+        function renderSocialLinks(items) {
+            return items.map(item => 
+                "<a href=\"" + item.href + "\" target=\"_blank\" class=\"w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-all\">" +
+                    "<i class=\"" + item.icon + " text-white\"></i>" +
+                "</a>"
+            ).join("");
+        }
+
+        function renderFooterLinks(items) {
+            return items.map(item => 
+                "<li><a href=\"" + item.href + "\" class=\"text-white/80 hover:text-white transition-colors\">" + item.label + "</a></li>"
+            ).join("");
+        }
+
+        // Initialize page with data-driven rendering
+        document.addEventListener("DOMContentLoaded", function() {
+            // Navigation
+            document.getElementById("nav-list").innerHTML = renderNavItems(navigationItems);
+            document.getElementById("mobile-nav-list").innerHTML = renderMobileNavItems(navigationItems);
+            
+            // Services
+            document.getElementById("services-grid").innerHTML = renderServices(services);
+            
+            // Team
+            document.getElementById("team-grid").innerHTML = renderTeamMembers(teamMembers);
+            
+            // Testimonials
+            document.getElementById("testimonials-grid").innerHTML = renderTestimonials(testimonials);
+            
+            // Booking form services dropdown
+            document.getElementById("service-select").innerHTML = renderServiceOptions(bookingServices);
+            
+            // Social links
+            document.getElementById("social-links").innerHTML = renderSocialLinks(socialLinks);
+            document.getElementById("footer-social").innerHTML = renderSocialLinks(socialLinks);
+            
+            // Footer links
+            document.getElementById("footer-quick-links").innerHTML = renderFooterLinks(footerQuickLinks);
+            document.getElementById("footer-services").innerHTML = renderFooterLinks(footerServicesList);
+            
+            // Mobile menu toggle
+            document.getElementById("mobile-menu-btn").addEventListener("click", function() {
+                const menu = document.getElementById("mobile-menu");
+                menu.classList.toggle("hidden");
+            });
+            
+            // Booking form submission
+            document.getElementById("booking-form").addEventListener("submit", function(e) {
+                e.preventDefault();
+                alert("Booking request submitted successfully! We'll contact you shortly to confirm your appointment.");
+                this.reset();
+            });
+            
+            // Newsletter form submission
+            document.getElementById("newsletter-form").addEventListener("submit", function(e) {
+                e.preventDefault();
+                alert("Thank you for subscribing to Ubuntu Beauty updates!");
+                this.reset();
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll("a[href^=\"#\"]").forEach(anchor => {
+                anchor.addEventListener("click", function(e) {
+                    const targetId = this.getAttribute("href");
+                    if (targetId === "#") return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({ 
+                            behavior: "smooth",
+                            block: "start"
+                        });
+                        
+                        // Close mobile menu if open
+                        document.getElementById("mobile-menu").classList.add("hidden");
+                    }
+                });
+            });
+            
+            // Book Now button
+            document.getElementById("book-btn").addEventListener("click", function() {
+                document.getElementById("booking").scrollIntoView({ 
+                    behavior: "smooth",
+                    block: "start"
+                });
+            });
+        });
+    </script>
+</body>
+</html>
